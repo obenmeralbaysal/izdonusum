@@ -25,7 +25,7 @@ jobs:
           curl -fsS "$origin/api/health" | jq -e '.status == "ok"'
           curl -fsS "$origin/api/akademi/egitimler" | jq -e '.data == []'
           curl -fsS "$origin/" -o /tmp/home.html
-          grep -Fq 'İz Dönüşüm' /tmp/home.html
+          grep -Fq 'İz Bütüncül' /tmp/home.html
           grep -Fq 'Yapım aşamasında' /tmp/home.html
           if grep -Fq 'href="https://randevu.izbutuncul.com/' /tmp/home.html; then exit 1; fi
           curl -fsS "$origin/randevu" -o /tmp/booking.html

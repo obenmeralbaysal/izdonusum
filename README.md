@@ -1,4 +1,4 @@
-# İz Dönüşüm
+# İz Bütüncül
 
 Kurumsal site, Akademi ve KaçtaNerde randevu bağlantısı için Docker Compose projesi. Next.js arayüzü ve Tailwind CSS, Laravel API ve PostgreSQL ile birlikte çalışır.
 
@@ -28,7 +28,7 @@ Ana sayfa [localhost:8080](http://localhost:8080) adresinde açılır.
 
 Sunucuda `APP_URL=https://izbutuncul.com` olarak ayarlanır. `web` servisi varsayılan olarak `127.0.0.1:8080` üzerinde dinler. Alan adının HTTPS trafiği sunucudaki ters vekil üzerinden bu porta iletilmelidir. Gerekirse port `WEB_PORT` ile değiştirilebilir. API ve veritabanı Docker ağındadır. Arayüz `/api/` isteklerini Laravel’e iletir.
 
-Randevu adresi `https://randevu.izbutuncul.com` olarak ayrılmıştır. KaçtaNerde tarafında bu alan adı için HTTPS, İz Dönüşüm markası ve kurum erişimi doğrulandıktan sonra `.env` içinde `BOOKING_URL=https://randevu.izbutuncul.com/` ayarlanır ve `docker compose up -d web` çalıştırılır. Ana sayfadaki randevu düğmesi ile `/randevu` aynı adresi kullanır. Alan boşken ana sayfa yapım aşamasında kalır ve randevu sayfası açılış durumunu gösterir.
+Randevu adresi `https://randevu.izbutuncul.com` olarak ayrılmıştır. KaçtaNerde tarafında bu alan adı için HTTPS, İz Bütüncül markası ve kurum erişimi doğrulandıktan sonra `.env` içinde `BOOKING_URL=https://randevu.izbutuncul.com/` ayarlanır ve `docker compose up -d web` çalıştırılır. Ana sayfadaki randevu düğmesi ile `/randevu` aynı adresi kullanır. Alan boşken ana sayfa yapım aşamasında kalır ve randevu sayfası açılış durumunu gösterir.
 
 ## Geliştirme kapsamı
 

@@ -3,7 +3,7 @@ name: izdonusum
 x-api: &api
   image: izdonusum-api:local
   environment:
-    APP_NAME: İz Dönüşüm
+    APP_NAME: İz Bütüncül
     APP_ENV: production
     APP_DEBUG: "false"
     APP_KEY: ${APP_KEY:?Önce sh infra/init-env.sh çalıştırın}

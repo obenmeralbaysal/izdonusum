@@ -1,7 +1,7 @@
 import { cache } from "react";
 
 export type Brand = { name: string; primary: string; accent: string; logo: string | null; favicon: string | null };
-export const initialBrand: Brand = { name: "İz Dönüşüm", primary: "#183a33", accent: "#99b18c", logo: null, favicon: null };
+export const initialBrand: Brand = { name: "İz Bütüncül", primary: "#183a33", accent: "#99b18c", logo: null, favicon: null };
 
 export function onColor(hex: string) {
   const channels = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)

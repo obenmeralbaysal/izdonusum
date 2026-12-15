@@ -1,6 +1,6 @@
 {
   "name": "izdonusum/api",
-  "description": "İz Dönüşüm Akademi API",
+  "description": "İz Bütüncül Akademi API",
   "type": "project",
   "require": {
     "php": "^8.4",

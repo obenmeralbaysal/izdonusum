@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { getBrand } from "./brand";
 import { bookingUrl } from "./randevu/config";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Yapım aşamasında",
-  description: "İz Dönüşüm web sitesi yapım aşamasında.",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = await getBrand();
+  return {
+    title: "Yapım aşamasında",
+    description: `${brand.name} web sitesi yapım aşamasında.`,
+    robots: { index: false, follow: false },
+  };
+}
 
 export default function Home() {
   const booking = bookingUrl();
