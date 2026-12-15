@@ -1,0 +1,36 @@
+# İz Dönüşüm
+
+Kurumsal site, Akademi ve KaçtaNerde randevu bağlantısı için Docker Compose projesi. Next.js arayüzü ve Tailwind CSS, Laravel API ve PostgreSQL ile birlikte çalışır.
+
+## Başlatma
+
+Docker Compose v2 veya üstü ve OpenSSL gerekir.
+
+```sh
+sh infra/init-env.sh
+docker compose up -d --build --wait
+```
+
+Kurulum her ortam için ayrı bir Laravel anahtarı ve veritabanı parolası üretir. Bunlar Git dışında kalan `.env` dosyasındadır. Kurulum komutunu tekrar çalıştırdığınızda mevcut değerler korunur. PostgreSQL verileri `pgdata` biriminde saklanır. Başlangıçta `migrate` servisi bekleyen veritabanı geçişlerini uygular.
+
+Ana sayfa [localhost:8080](http://localhost:8080) adresinde açılır.
+
+| Yol | İşlev |
+| --- | --- |
+| `/` | Kurumsal giriş |
+| `/akademi` | PostgreSQL’de yayın tarihi gelmiş eğitimlerin listesi |
+| `/randevu` | Kuruma ait randevu adresi ayarlandığında yönlendirme |
+| `/api/akademi/egitimler` | Yayımlanmış eğitimlerin başlığı, kısa açıklaması ve kalıcı adı |
+| `/api/health` | Laravel’den PostgreSQL’e bağlantı kontrolü |
+
+## Alan adı ve randevu bağlantısı
+
+Sunucuda `APP_URL=https://izdonusum.com` olarak ayarlanır. `web` servisi varsayılan olarak `127.0.0.1:8080` üzerinde dinler. Alan adının HTTPS trafiği sunucudaki ters vekil üzerinden bu porta iletilmelidir. Gerekirse port `WEB_PORT` ile değiştirilebilir. API ve veritabanı Docker ağındadır. Arayüz `/api/` isteklerini Laravel’e iletir.
+
+İz Dönüşüm’e ait KaçtaNerde ekranı hazır olduğunda `BOOKING_URL` değerine doğrulanmış HTTPS adresi yazılır ve `docker compose up -d web` çalıştırılır. Alan boşken randevu sayfası açılış durumunu gösterir.
+
+## Geliştirme kapsamı
+
+Bu sürüm kurumsal girişi, Akademi kataloğunu ve randevu yönlendirmesini içerir. Ortak giriş, tek paket ve hak bakiyesi, korumalı video oynatma, ders ilerlemesi ve videodan ilgili uzmana randevu alma sonraki geliştirme adımlarıdır.
+
+GitHub Actions her gönderimde Docker imajlarını derler ve uygulamayı boş bir PostgreSQL veritabanıyla çalıştırır. Testler web sayfalarını, sağlık kontrolünü, eğitimlerin yayın kurallarını ve randevu yönlendirmesini kapsar.

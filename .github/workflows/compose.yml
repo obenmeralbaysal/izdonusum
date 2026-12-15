@@ -1,0 +1,46 @@
+name: Docker Compose
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ortamı hazırla
+        run: sh infra/init-env.sh
+      - name: İmajları derle
+        run: docker compose build api web
+      - name: Sistemi başlat
+        run: docker compose up --wait --wait-timeout 120
+      - name: Web, API ve PostgreSQL akışını doğrula
+        shell: bash
+        run: |
+          set -euo pipefail
+          origin=http://127.0.0.1:8080
+          curl -fsS "$origin/api/health" | jq -e '.status == "ok"'
+          curl -fsS "$origin/api/akademi/egitimler" | jq -e '.data == []'
+          curl -fsS "$origin/" -o /tmp/home.html
+          grep -Fq 'İz Dönüşüm' /tmp/home.html
+          curl -fsS "$origin/randevu" -o /tmp/booking.html
+          grep -Fq 'Çevrim içi randevu henüz açılmadı.' /tmp/booking.html
+          docker compose exec -T db psql -v ON_ERROR_STOP=1 -U izdonusum -d izdonusum <<'SQL'
+          INSERT INTO courses (slug, title, published_at) VALUES
+            ('yayinda', 'Yayımlanmış eğitim', now()),
+            ('taslak', 'Taslak eğitim', null),
+            ('planli', 'Gelecek eğitim', now() + interval '1 day');
+          SQL
+          curl -fsS "$origin/api/akademi/egitimler" | jq -e '[.data[].slug] == ["yayinda"]'
+          curl -fsS "$origin/akademi" -o /tmp/catalog.html
+          grep -Fq 'Yayımlanmış eğitim' /tmp/catalog.html
+          if grep -Eq 'Taslak eğitim|Gelecek eğitim' /tmp/catalog.html; then exit 1; fi
+          BOOKING_URL=https://example.com/randevu docker compose up -d --wait --no-deps web
+          response=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$origin/randevu")
+          test "$response" = "307 https://example.com/randevu"
+      - name: Hata günlükleri
+        if: failure()
+        run: docker compose logs --tail 80

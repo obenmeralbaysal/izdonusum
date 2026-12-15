@@ -1,0 +1,78 @@
+name: izdonusum
+
+x-api: &api
+  image: izdonusum-api:local
+  environment:
+    APP_NAME: İz Dönüşüm
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_KEY: ${APP_KEY:?Önce sh infra/init-env.sh çalıştırın}
+    APP_URL: ${APP_URL:-http://localhost:8080}
+    APP_LOCALE: tr
+    LOG_CHANNEL: stderr
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_PORT: 5432
+    DB_DATABASE: izdonusum
+    DB_USERNAME: izdonusum
+    DB_PASSWORD: ${DB_PASSWORD:?Önce sh infra/init-env.sh çalıştırın}
+    CACHE_STORE: file
+    SESSION_DRIVER: file
+    QUEUE_CONNECTION: sync
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: izdonusum
+      POSTGRES_USER: izdonusum
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Önce sh infra/init-env.sh çalıştırın}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "izdonusum", "-d", "izdonusum"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  migrate:
+    <<: *api
+    pull_policy: never
+    command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *api
+    build: ./backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/api/health') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:3000"
+    environment:
+      BOOKING_URL: ${BOOKING_URL:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+volumes:
+  pgdata:
