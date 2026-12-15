@@ -34,6 +34,10 @@ Randevu adresi `https://randevu.izbutuncul.com` olarak ayrılmıştır. KaçtaNe
 
 Marka yöneticisinin parolasını sunucuda `docker compose exec api php artisan brand:password` ile ayarlayın. Parola komutta gizli olarak sorulur. Değişiklik mevcut yönetim oturumlarını kapatır. Üretimde `SESSION_SECURE_COOKIE=true` kullanılır. Yönetim paneli ana alan adında, danışan portalı randevu alt alanındadır. İki ekran aynı marka kaydını okur.
 
+Web sunucusunda Nginx ve Certbot kullanılır. İlk alan adı doğrulaması sırasında `infra/nginx/uygulamalar.conf` ve `infra/nginx/sertifika-oncesi.conf` birlikte yüklenir. Üç alan adı yeni sunucuya çözüldüğünde sunucuda `bash infra/enable-https.sh` sertifikayı alır, HTTPS yapılandırmasını etkinleştirir ve randevu hizmeti yanıt verdiğinde ana sayfadaki randevu bağlantısını açar. Sertifika yenilemelerini Certbot yönetir.
+
+Markalı randevu portalı ortak KaçtaNerde sistemindeki kurum üyeliğiyle çalışır. Kurumun danışanları kendi randevularını, paketlerini ve KaçtaNerde’nin sunduğu ofis iletişim bilgilerini görür. Yerleşik danışan akışı ofis üzerinden randevu talebine yönlendirir. Ana sitedeki marka yöneticisi yalnızca görünümü yönetir.
+
 Bu sürüm kurumsal girişi, Akademi kataloğunu ve randevu yönlendirmesini içerir. Ortak giriş, tek paket ve hak bakiyesi, korumalı video oynatma, ders ilerlemesi ve videodan ilgili uzmana randevu alma sonraki geliştirme adımlarıdır.
 
 GitHub Actions her gönderimde Docker imajlarını derler ve uygulamayı boş bir PostgreSQL veritabanıyla çalıştırır. Testler web sayfalarını, sağlık kontrolünü, eğitimlerin yayın kurallarını ve randevu yönlendirmesini kapsar.
