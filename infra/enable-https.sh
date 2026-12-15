@@ -17,8 +17,10 @@ if ! nginx -t || ! systemctl reload nginx; then
   nginx -t && systemctl reload nginx
   exit 1
 fi
-curl --fail --silent --show-error --resolve izbutuncul.com:443:127.0.0.1 https://izbutuncul.com/api/health >/dev/null
-curl --fail --silent --show-error --resolve randevu.izbutuncul.com:443:127.0.0.1 https://randevu.izbutuncul.com/kurum-oturumu \
+# Reload returns before the new Nginx workers have taken over the listening socket.
+probe=(curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 1 --connect-timeout 4 --max-time 12)
+"${probe[@]}" --resolve izbutuncul.com:443:127.0.0.1 https://izbutuncul.com/api/health >/dev/null
+"${probe[@]}" --resolve randevu.izbutuncul.com:443:127.0.0.1 https://randevu.izbutuncul.com/kurum-oturumu \
   | python3 -c 'import json,sys; session=json.load(sys.stdin); sys.exit(0 if session.get("authenticated") is False and session.get("csrf") else 1)'
 if grep -q '^BOOKING_URL=' .env; then
   sed -i 's|^BOOKING_URL=.*|BOOKING_URL=https://randevu.izbutuncul.com/|' .env
