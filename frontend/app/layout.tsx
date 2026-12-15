@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "@fontsource-variable/dm-sans/latin.css";
-import "@fontsource-variable/dm-sans/latin-ext.css";
+import "@fontsource-variable/dm-sans";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-ext-500.css";
 import "./globals.css";
