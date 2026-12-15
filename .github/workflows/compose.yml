@@ -26,6 +26,8 @@ jobs:
           curl -fsS "$origin/api/akademi/egitimler" | jq -e '.data == []'
           curl -fsS "$origin/" -o /tmp/home.html
           grep -Fq 'İz Dönüşüm' /tmp/home.html
+          grep -Fq 'Yapım aşamasında' /tmp/home.html
+          if grep -Fq 'href="https://randevu.izbutuncul.com/' /tmp/home.html; then exit 1; fi
           curl -fsS "$origin/randevu" -o /tmp/booking.html
           grep -Fq 'Çevrim içi randevu henüz açılmadı.' /tmp/booking.html
           docker compose exec -T db psql -v ON_ERROR_STOP=1 -U izdonusum -d izdonusum <<'SQL'
@@ -38,9 +40,11 @@ jobs:
           curl -fsS "$origin/akademi" -o /tmp/catalog.html
           grep -Fq 'Yayımlanmış eğitim' /tmp/catalog.html
           if grep -Eq 'Taslak eğitim|Gelecek eğitim' /tmp/catalog.html; then exit 1; fi
-          BOOKING_URL=https://example.com/randevu docker compose up -d --wait --no-deps web
+          BOOKING_URL=https://randevu.izbutuncul.com/ docker compose up -d --wait --no-deps web
           response=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$origin/randevu")
-          test "$response" = "307 https://example.com/randevu"
+          test "$response" = "307 https://randevu.izbutuncul.com/"
+          curl -fsS "$origin/" -o /tmp/home-booking.html
+          grep -Fq 'href="https://randevu.izbutuncul.com/"' /tmp/home-booking.html
       - name: Hata günlükleri
         if: failure()
         run: docker compose logs --tail 80

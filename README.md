@@ -17,7 +17,7 @@ Ana sayfa [localhost:8080](http://localhost:8080) adresinde açılır.
 
 | Yol | İşlev |
 | --- | --- |
-| `/` | Kurumsal giriş |
+| `/` | Yapım aşamasında sayfası |
 | `/akademi` | PostgreSQL’de yayın tarihi gelmiş eğitimlerin listesi |
 | `/randevu` | Kuruma ait randevu adresi ayarlandığında yönlendirme |
 | `/api/akademi/egitimler` | Yayımlanmış eğitimlerin başlığı, kısa açıklaması ve kalıcı adı |
@@ -25,9 +25,9 @@ Ana sayfa [localhost:8080](http://localhost:8080) adresinde açılır.
 
 ## Alan adı ve randevu bağlantısı
 
-Sunucuda `APP_URL=https://izdonusum.com` olarak ayarlanır. `web` servisi varsayılan olarak `127.0.0.1:8080` üzerinde dinler. Alan adının HTTPS trafiği sunucudaki ters vekil üzerinden bu porta iletilmelidir. Gerekirse port `WEB_PORT` ile değiştirilebilir. API ve veritabanı Docker ağındadır. Arayüz `/api/` isteklerini Laravel’e iletir.
+Sunucuda `APP_URL=https://izbutuncul.com` olarak ayarlanır. `web` servisi varsayılan olarak `127.0.0.1:8080` üzerinde dinler. Alan adının HTTPS trafiği sunucudaki ters vekil üzerinden bu porta iletilmelidir. Gerekirse port `WEB_PORT` ile değiştirilebilir. API ve veritabanı Docker ağındadır. Arayüz `/api/` isteklerini Laravel’e iletir.
 
-İz Dönüşüm’e ait KaçtaNerde ekranı hazır olduğunda `BOOKING_URL` değerine doğrulanmış HTTPS adresi yazılır ve `docker compose up -d web` çalıştırılır. Alan boşken randevu sayfası açılış durumunu gösterir.
+Randevu adresi `https://randevu.izbutuncul.com` olarak ayrılmıştır. KaçtaNerde tarafında bu alan adı için HTTPS, İz Dönüşüm markası ve kurum erişimi doğrulandıktan sonra `.env` içinde `BOOKING_URL=https://randevu.izbutuncul.com/` ayarlanır ve `docker compose up -d web` çalıştırılır. Ana sayfadaki randevu düğmesi ile `/randevu` aynı adresi kullanır. Alan boşken ana sayfa yapım aşamasında kalır ve randevu sayfası açılış durumunu gösterir.
 
 ## Geliştirme kapsamı
 

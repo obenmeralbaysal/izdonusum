@@ -19,12 +19,9 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
           <Link href="/" className="flex items-center gap-2 font-medium tracking-tight" aria-label="İz Dönüşüm ana sayfa">
             <span className="mark" aria-hidden="true">iz</span> İz Dönüşüm
           </Link>
-          <nav aria-label="Ana menü" className="flex gap-5 text-sm sm:gap-8">
-            <Link href="/akademi">Akademi</Link><Link href="/randevu">Randevu</Link>
-          </nav>
         </header>
         <main id="icerik" className="flex-1">{children}</main>
-        <footer className="border-t border-line py-5 text-sm text-muted">İz Dönüşüm</footer>
+        <footer className="border-t border-line py-5 text-sm text-muted">izbutuncul.com</footer>
       </body>
     </html>
   );

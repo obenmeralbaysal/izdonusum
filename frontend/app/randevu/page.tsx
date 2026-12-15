@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { bookingUrl } from "./config";
 
 export const metadata: Metadata = { title: "Randevu" };
 export const dynamic = "force-dynamic";
 
 export default function Booking() {
-  const configured = process.env.BOOKING_URL;
-  if (configured && URL.canParse(configured)) {
-    const url = new URL(configured);
-    if (url.protocol === "https:" && !url.username && !url.password) redirect(url.href);
-  }
+  const booking = bookingUrl();
+  if (booking) redirect(booking);
 
   return (
     <section className="max-w-3xl py-14 sm:py-20">
