@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->string('title');
             $table->text('summary')->nullable();
-            $table->timestampTz('published_at')->nullable()->index();
+            $table->timestampTz('published_at', 6)->nullable()->index();
             $table->timestampsTz();
         });
     }

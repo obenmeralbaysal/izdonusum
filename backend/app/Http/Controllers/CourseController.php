@@ -10,7 +10,7 @@ class CourseController
     public function __invoke(): JsonResponse
     {
         $courses = DB::table('courses')
-            ->where('published_at', '<=', now())
+            ->whereRaw('published_at <= CURRENT_TIMESTAMP')
             ->orderByDesc('published_at')
             ->orderBy('id')
             ->get(['slug', 'title', 'summary']);
