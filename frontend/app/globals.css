@@ -25,3 +25,5 @@ nav a:hover, .back:hover { text-decoration: underline; text-underline-offset: 4p
 @media (max-width: 640px) {
   .landscape::after { left: 36%; top: 30%; bottom: -95%; opacity: .45; }
 }
+.mark, .landscape, .brand-button { background-color: var(--brand); color: var(--brand-on); }
+.landscape::after { background-image: repeating-radial-gradient(ellipse at 52% 75%, transparent 0 12px, var(--accent) 13px, transparent 14px 21px); }

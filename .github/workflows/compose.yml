@@ -45,6 +45,8 @@ jobs:
           test "$response" = "307 https://randevu.izbutuncul.com/"
           curl -fsS "$origin/" -o /tmp/home-booking.html
           grep -Fq 'href="https://randevu.izbutuncul.com/"' /tmp/home-booking.html
+      - name: Marka yönetimi, görsel yükleme ve kurum ekranı
+        run: bash infra/check-brand.sh
       - name: Hata günlükleri
         if: failure()
         run: docker compose logs --tail 80

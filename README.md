@@ -20,6 +20,7 @@ Ana sayfa [localhost:8080](http://localhost:8080) adresinde açılır.
 | `/` | Yapım aşamasında sayfası |
 | `/akademi` | PostgreSQL’de yayın tarihi gelmiş eğitimlerin listesi |
 | `/randevu` | Kuruma ait randevu adresi ayarlandığında yönlendirme |
+| `/admin` | Logo, favicon, marka adı ve renk yönetimi |
 | `/api/akademi/egitimler` | Yayımlanmış eğitimlerin başlığı, kısa açıklaması ve kalıcı adı |
 | `/api/health` | Laravel’den PostgreSQL’e bağlantı kontrolü |
 
@@ -30,6 +31,8 @@ Sunucuda `APP_URL=https://izbutuncul.com` olarak ayarlanır. `web` servisi varsa
 Randevu adresi `https://randevu.izbutuncul.com` olarak ayrılmıştır. KaçtaNerde tarafında bu alan adı için HTTPS, İz Dönüşüm markası ve kurum erişimi doğrulandıktan sonra `.env` içinde `BOOKING_URL=https://randevu.izbutuncul.com/` ayarlanır ve `docker compose up -d web` çalıştırılır. Ana sayfadaki randevu düğmesi ile `/randevu` aynı adresi kullanır. Alan boşken ana sayfa yapım aşamasında kalır ve randevu sayfası açılış durumunu gösterir.
 
 ## Geliştirme kapsamı
+
+Marka yöneticisinin parolasını sunucuda `docker compose exec api php artisan brand:password` ile ayarlayın. Parola komutta gizli olarak sorulur. Değişiklik mevcut yönetim oturumlarını kapatır. Üretimde `SESSION_SECURE_COOKIE=true` kullanılır. Yönetim paneli ana alan adında, danışan portalı randevu alt alanındadır. İki ekran aynı marka kaydını okur.
 
 Bu sürüm kurumsal girişi, Akademi kataloğunu ve randevu yönlendirmesini içerir. Ortak giriş, tek paket ve hak bakiyesi, korumalı video oynatma, ders ilerlemesi ve videodan ilgili uzmana randevu alma sonraki geliştirme adımlarıdır.
 

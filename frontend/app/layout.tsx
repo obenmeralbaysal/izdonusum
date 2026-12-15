@@ -4,20 +4,28 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource/cormorant-garamond/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-ext-500.css";
 import "./globals.css";
+import { getBrand, onColor } from "./brand";
+import type { CSSProperties } from "react";
 
-export const metadata: Metadata = {
-  title: { default: "İz Dönüşüm", template: "%s · İz Dönüşüm" },
-  description: "İz Dönüşüm Akademi ve randevu platformu.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = await getBrand();
+  return {
+    title: { default: brand.name, template: "%s · " + brand.name },
+    description: brand.name + " Akademi ve randevu platformu.",
+    icons: brand.favicon ? { icon: brand.favicon } : undefined,
+  };
+}
 
-export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const brand = await getBrand();
+  const style = { "--brand": brand.primary, "--brand-on": onColor(brand.primary), "--accent": brand.accent } as CSSProperties;
   return (
     <html lang="tr">
-      <body className="mx-auto flex min-h-screen max-w-7xl flex-col px-5 sm:px-10 lg:px-16">
+      <body style={style} className="mx-auto flex min-h-screen max-w-7xl flex-col px-5 sm:px-10 lg:px-16">
         <a className="skip" href="#icerik">İçeriğe geç</a>
         <header className="flex items-center justify-between border-b border-line py-6">
-          <Link href="/" className="flex items-center gap-2 font-medium tracking-tight" aria-label="İz Dönüşüm ana sayfa">
-            <span className="mark" aria-hidden="true">iz</span> İz Dönüşüm
+          <Link href="/" className="flex items-center gap-2 font-medium tracking-tight" aria-label={brand.name + " ana sayfa"}>
+            {brand.logo ? <img src={brand.logo} alt="" className="max-h-12 max-w-40 object-contain" /> : <span className="mark" aria-hidden="true">iz</span>} {brand.name}
           </Link>
         </header>
         <main id="icerik" className="flex-1">{children}</main>

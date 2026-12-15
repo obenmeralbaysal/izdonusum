@@ -17,7 +17,9 @@ x-api: &api
     DB_USERNAME: izdonusum
     DB_PASSWORD: ${DB_PASSWORD:?Önce sh infra/init-env.sh çalıştırın}
     CACHE_STORE: file
-    SESSION_DRIVER: file
+    SESSION_DRIVER: database
+    SESSION_COOKIE: izbutuncul_admin
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
     QUEUE_CONNECTION: sync
 
 services:
