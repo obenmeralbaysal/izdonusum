@@ -36,7 +36,9 @@ Marka yöneticisinin parolasını sunucuda `docker compose exec api php artisan 
 
 Web sunucusunda Nginx ve Certbot kullanılır. İlk alan adı doğrulaması sırasında `infra/nginx/uygulamalar.conf` ve `infra/nginx/sertifika-oncesi.conf` birlikte yüklenir. Üç alan adı yeni sunucuya çözüldüğünde sunucuda `bash infra/enable-https.sh` sertifikayı alır, HTTPS yapılandırmasını etkinleştirir ve randevu hizmeti yanıt verdiğinde ana sayfadaki randevu bağlantısını açar. Sertifika yenilemelerini Certbot yönetir.
 
-Markalı randevu portalı ortak KaçtaNerde sistemindeki kurum üyeliğiyle çalışır. Kurumun danışanları kendi randevularını, paketlerini ve KaçtaNerde’nin sunduğu ofis iletişim bilgilerini görür. Yerleşik danışan akışı ofis üzerinden randevu talebine yönlendirir. Ana sitedeki marka yöneticisi yalnızca görünümü yönetir.
+Randevu alan adı KaçtaNerde'nin canlı Next.js sayfalarını ve statik dosyalarını kullanır. Nginx, giriş için /login yoluna yönlendirir. /admin üzerinden seçilen logo, favicon ve renkler randevu alanındaki tema ve genel ayarlar yanıtlarına uygulanır. KaçtaNerde genel ayarları tarayıcı oturumunda 60 saniye saklayabilir.
+
+Giriş ve profil denetimi için `frontend/app/randevu-oturum` KaçtaNerde API'sindeki İz Bütüncül üyeliğini (kurum 17) kontrol eder. Nginx diğer özel API isteklerinde aynı denetimi yapar ve X-Clinic-Id başlığını sabitler. Alan adı yeni işletme kaydı, kurum değiştirme ve platform yönetimi sunmaz. Parola sıfırlama e-postasının bağlantısını KaçtaNerde belirler. Dağıtımda Nginx auth_request ve sub_filter modülleri gerekir.
 
 Bu sürüm kurumsal girişi, Akademi kataloğunu ve randevu yönlendirmesini içerir. Ortak giriş, tek paket ve hak bakiyesi, korumalı video oynatma, ders ilerlemesi ve videodan ilgili uzmana randevu alma sonraki geliştirme adımlarıdır.
 
