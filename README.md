@@ -28,13 +28,13 @@ Ana sayfa [localhost:8080](http://localhost:8080) adresinde açılır.
 
 Sunucuda `APP_URL=https://izbutuncul.com` olarak ayarlanır. `web` servisi varsayılan olarak `127.0.0.1:8080` üzerinde dinler. Alan adının HTTPS trafiği sunucudaki ters vekil üzerinden bu porta iletilmelidir. Gerekirse port `WEB_PORT` ile değiştirilebilir. API ve veritabanı Docker ağındadır. Arayüz `/api/` isteklerini Laravel’e iletir.
 
-Randevu adresi `https://randevu.izbutuncul.com` olarak ayrılmıştır. KaçtaNerde tarafında bu alan adı için HTTPS, İz Bütüncül markası ve kurum erişimi doğrulandıktan sonra `.env` içinde `BOOKING_URL=https://randevu.izbutuncul.com/` ayarlanır ve `docker compose up -d web` çalıştırılır. Ana sayfadaki randevu düğmesi ile `/randevu` aynı adresi kullanır. Alan boşken ana sayfa yapım aşamasında kalır ve randevu sayfası açılış durumunu gösterir.
+Randevu adresi `https://randevu.izbutuncul.com` olarak ayrılmıştır. KaçtaNerde tarafında bu alan adı için HTTPS, İz Bütüncül markası ve kurum erişimi doğrulandıktan sonra `.env` içinde `BOOKING_URL=https://randevu.izbutuncul.com/` ayarlanır ve `docker compose up -d web` çalıştırılır. `/randevu` bu adrese yönlendirir. Alan boşken ana sayfa yapım aşamasında kalır ve randevu sayfası açılış durumunu gösterir.
 
 ## Geliştirme kapsamı
 
 Marka yöneticisinin parolasını sunucuda `docker compose exec api php artisan brand:password` ile ayarlayın. Parola komutta gizli olarak sorulur. Değişiklik mevcut yönetim oturumlarını kapatır. Üretimde `SESSION_SECURE_COOKIE=true` kullanılır. Yönetim paneli ana alan adında, danışan portalı randevu alt alanındadır. İki ekran aynı marka kaydını okur.
 
-Web sunucusunda Nginx ve Certbot kullanılır. İlk alan adı doğrulaması sırasında `infra/nginx/uygulamalar.conf` ve `infra/nginx/sertifika-oncesi.conf` birlikte yüklenir. Üç alan adı yeni sunucuya çözüldüğünde sunucuda `bash infra/enable-https.sh` sertifikayı alır, HTTPS yapılandırmasını etkinleştirir ve randevu hizmeti yanıt verdiğinde ana sayfadaki randevu bağlantısını açar. Sertifika yenilemelerini Certbot yönetir.
+Web sunucusunda Nginx ve Certbot kullanılır. İlk alan adı doğrulaması sırasında `infra/nginx/uygulamalar.conf` ve `infra/nginx/sertifika-oncesi.conf` birlikte yüklenir. Üç alan adı yeni sunucuya çözüldüğünde sunucuda `bash infra/enable-https.sh` sertifikayı alır, HTTPS yapılandırmasını etkinleştirir ve randevu hizmeti yanıt verdiğinde `/randevu` yönlendirmesini etkinleştirir. Sertifika yenilemelerini Certbot yönetir.
 
 Randevu alan adı KaçtaNerde'nin canlı Next.js sayfalarını ve statik dosyalarını kullanır. Nginx, giriş için /login yoluna yönlendirir. /admin üzerinden seçilen logo, favicon ve renkler randevu alanındaki tema ve genel ayarlar yanıtlarına uygulanır. KaçtaNerde genel ayarları tarayıcı oturumunda 60 saniye saklayabilir.
 

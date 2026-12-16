@@ -44,7 +44,8 @@ jobs:
           response=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$origin/randevu")
           test "$response" = "307 https://randevu.izbutuncul.com/"
           curl -fsS "$origin/" -o /tmp/home-booking.html
-          grep -Fq 'href="https://randevu.izbutuncul.com/"' /tmp/home-booking.html
+          grep -Fq 'Yapım aşamasında' /tmp/home-booking.html
+          if grep -Eq 'Randevu al|href="https://randevu\.izbutuncul\.com/' /tmp/home-booking.html; then exit 1; fi
       - name: Marka yönetimi, görsel yükleme ve kurum ekranı
         run: bash infra/check-brand.sh
       - name: Hata günlükleri
