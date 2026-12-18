@@ -80,6 +80,7 @@ export async function GET(_request: Request, context: { params: Promise<{ asset:
         border-radius: .5rem;
       }
       main.from-primary img[src$="${paperLogo}"] {
+        filter: contrast(1.24) brightness(1.12);
         transform: translateX(-5%);
         max-height: clamp(105px, 20svh, 170px);
         mask-image: linear-gradient(to right, transparent, black 23% 88%, transparent),
