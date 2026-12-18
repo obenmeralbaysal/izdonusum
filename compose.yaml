@@ -2,7 +2,7 @@ name: izdonusum
 
 x-api: &api
   image: izdonusum-api:local
-  environment:
+  environment: &api-env
     APP_NAME: İz Bütüncül
     APP_ENV: production
     APP_DEBUG: "false"
@@ -49,6 +49,9 @@ services:
 
   api:
     <<: *api
+    environment:
+      <<: *api-env
+      SENDONIS_API_KEY: ${SENDONIS_API_KEY:-}
     build: ./backend
     depends_on:
       migrate:
