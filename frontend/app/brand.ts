@@ -1,7 +1,10 @@
 import { cache } from "react";
 
 export type Brand = { name: string; primary: string; accent: string; logo: string | null; favicon: string | null };
-export const initialBrand: Brand = { name: "İz Bütüncül", primary: "#183a33", accent: "#99b18c", logo: null, favicon: null };
+export const initialBrand: Brand = { name: "İz Bütüncül", primary: "#694326", accent: "#c5a17a", logo: null, favicon: null };
+
+// Only the original paper mockup needs the offset and feathered edges.
+export const paperLogo = "/api/marka/logo/ebd97862e6058112920adf8d19fd3d50a6dce2d70a6cc8a9a7dc8827e3be629c";
 
 export function onColor(hex: string) {
   const channels = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)

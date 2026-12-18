@@ -19,7 +19,7 @@ return new class extends Migration {
                 $table->string($asset.'_hash', 64)->nullable();
             }
         });
-        DB::table('branding')->insert(['id' => 1, 'display_name' => 'İz Dönüşüm', 'primary_color' => '#183a33', 'accent_color' => '#99b18c']);
+        DB::table('branding')->insert(['id' => 1, 'display_name' => 'İz Dönüşüm', 'primary_color' => '#694326', 'accent_color' => '#c5a17a']);
         Schema::create('brand_admin', function (Blueprint $table) {
             $table->id();
             $table->string('password_hash');

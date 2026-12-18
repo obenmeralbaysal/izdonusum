@@ -6,8 +6,8 @@ import type { Brand } from "../brand";
 
 type Session = { authenticated: boolean; csrf: string };
 const base = "/api/yonetim/";
-const field = "mt-1 w-full rounded-lg border border-line bg-white px-3 py-2";
-const button = "rounded-full bg-ink px-5 py-2.5 text-white disabled:opacity-50";
+const field = "mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2";
+const button = "rounded-full brand-button px-5 py-2.5 disabled:opacity-50";
 
 function usePreview(file: File | null, saved: string | null) {
   const [local, setLocal] = useState<string | null>(null);
@@ -76,8 +76,8 @@ export default function BrandEditor({ initial }: { initial: Brand }) {
       </form>
     ) : <>
       <form onSubmit={e => submit(e, "marka")} className="grid gap-6" key={formVersion}>
-        <div className="rounded-xl border border-line bg-white p-5" aria-label="Marka önizlemesi">
-          <div className="flex items-center gap-3">{preview && <img alt="" className="max-h-12 max-w-32 object-contain" src={preview} />}
+        <div className="rounded-xl border border-line bg-paper p-5" aria-label="Marka önizlemesi">
+          <div className="flex items-center gap-3">{preview && <img alt="" className="max-h-24 max-w-[40%] object-contain" src={preview} />}
             <span className="font-display text-3xl">{brand.name}</span>
             {icon && <img alt="Favicon önizlemesi" src={icon} className="ml-auto size-6" />}
           </div>

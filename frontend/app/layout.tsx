@@ -24,8 +24,8 @@ export default async function Layout({ children }: Readonly<{ children: React.Re
       <body style={style} className="mx-auto flex min-h-screen max-w-7xl flex-col px-5 sm:px-10 lg:px-16">
         <a className="skip" href="#icerik">İçeriğe geç</a>
         <header className="flex items-center justify-between border-b border-line py-6">
-          <Link href="/" className="flex items-center gap-2 font-medium tracking-tight" aria-label={brand.name + " ana sayfa"}>
-            {brand.logo ? <img src={brand.logo} alt="" className="max-h-12 max-w-40 object-contain" /> : <span className="mark" aria-hidden="true">iz</span>} {brand.name}
+          <Link href="/" className="identity flex items-center gap-3 font-display text-3xl" aria-label={brand.name + " ana sayfa"}>
+            {brand.logo ? <img src={brand.logo} alt="" className="header-logo max-h-16 max-w-40 object-contain" /> : <span className="mark" aria-hidden="true">iz</span>} {brand.name}
           </Link>
         </header>
         <main id="icerik" className="flex-1">{children}</main>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getBrand } from "./brand";
+import { getBrand, paperLogo } from "./brand";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,10 +11,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function Home() {
+export default async function Home() {
+  const brand = await getBrand();
   return (
-    <section className="landscape my-6 flex min-h-[62svh] flex-col items-start justify-center rounded-2xl px-7 py-16 sm:my-10 sm:px-16">
-      <h1 className="max-w-[9ch] font-display text-6xl leading-[0.95] sm:text-8xl">Yapım aşamasında</h1>
+    <section className="landing">
+      {brand.logo && <img className={brand.logo === paperLogo ? "signature paper-logo" : "signature"} src={brand.logo} alt={brand.name} fetchPriority="high" />}
+      <h1 className="font-display">Yapım aşamasında</h1>
     </section>
   );
 }

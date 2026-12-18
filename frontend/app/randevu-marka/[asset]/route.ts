@@ -1,4 +1,4 @@
-import { getBrand, onColor } from "../../brand";
+import { getBrand, onColor, paperLogo } from "../../brand";
 
 export const dynamic = "force-dynamic";
 const noCache = { "Cache-Control": "no-store" };
@@ -43,9 +43,51 @@ export async function GET(_request: Request, context: { params: Promise<{ asset:
         --accent: ${hsl(brand.accent)};
         --accent-foreground: ${hsl(onColor(brand.accent))};
       }
+      :root {
+        --background: 30 45% 95%;
+        --foreground: 24 39% 18%;
+        --card: 32 64% 98%;
+        --card-foreground: var(--foreground);
+        --popover: var(--card);
+        --popover-foreground: var(--foreground);
+        --muted: 30 38% 91%;
+        --muted-foreground: 26 24% 36%;
+        --secondary: var(--muted);
+        --secondary-foreground: var(--foreground);
+        --border: 30 33% 78%;
+        --input: var(--border);
+        --elevation-card: 0 18px 60px -18px rgb(75 43 18 / 24%);
+      }
+      :root.dark {
+        --background: 24 23% 10%;
+        --foreground: 32 52% 92%;
+        --card: 24 20% 15%;
+        --muted: 25 18% 23%;
+        --muted-foreground: 29 28% 76%;
+        --border: 26 18% 35%;
+        --primary: ${hsl(brand.accent)};
+        --primary-foreground: ${hsl(onColor(brand.accent))};
+      }
+      .text-slate-700, .text-slate-600 { color: hsl(var(--muted-foreground)); }
       p:has(> a[href="/register"]) { display: none; }
       main.bg-gradient-to-b.from-primary {
-        background-image: linear-gradient(to bottom, hsl(var(--primary)), hsl(var(--accent)));
+        background: radial-gradient(ellipse at 38% 25%, hsl(var(--card)), transparent 65%),
+          linear-gradient(145deg, hsl(var(--background)), color-mix(in srgb, hsl(var(--accent)) 38%, hsl(var(--background))));
+      }
+      main.from-primary img.max-h-16 {
+        max-height: 15svh;
+        max-width: 75%;
+        border-radius: .5rem;
+      }
+      main.from-primary img[src$="${paperLogo}"] {
+        transform: translateX(-5%);
+        max-height: clamp(105px, 20svh, 170px);
+        mask-image: linear-gradient(to right, transparent, black 23% 88%, transparent),
+                    linear-gradient(to bottom, transparent, black 14% 76%, transparent);
+        mask-composite: intersect;
+      }
+      :root:not(.dark) main.from-primary img.max-h-16 {
+        mix-blend-mode: multiply;
       }
     `;
     return new Response(css, { headers: { ...noCache, "Content-Type": "text/css; charset=utf-8" } });
